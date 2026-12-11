@@ -110,9 +110,11 @@
   if(!blocked) {
     panel=document.createElement('section'); panel.id='idAnalyticsChoice';
     panel.setAttribute('aria-label','Optional website analytics');
-    panel.style.cssText='box-sizing:border-box;margin:12px auto;padding:12px 16px;width:min(94%,760px);border:1px solid #6b6254;border-radius:12px;background:#171a20;color:#eee;font:14px/1.5 system-ui,sans-serif';
+    const bannerStyle=document.createElement('style');
+    bannerStyle.textContent='#idAnalyticsChoice{position:fixed;inset:auto 20px 20px auto;z-index:190;box-sizing:border-box;margin:0;padding:13px 15px;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #796344;border-radius:12px;background:#171a20;color:#eee;box-shadow:0 12px 36px #0008;font:13px/1.45 system-ui,sans-serif}#idAnalyticsChoice[hidden],body:has(#contactModal:not([hidden])) #idAnalyticsChoice{display:none!important}#idAnalyticsChoice p{color:#ddd}#idAnalyticsChoice [role=status]:empty{display:none}#idAnalyticsChoice button:focus-visible,#idAnalyticsChoice a:focus-visible{outline:2px solid #f5bc65;outline-offset:3px}@media(max-width:1099px){#idAnalyticsChoice{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;max-width:480px;margin-inline:auto;max-height:calc(100dvh - 32px)}body:has(.mobile-contact-bar) #idAnalyticsChoice{bottom:calc(84px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 100px - env(safe-area-inset-bottom,0px))}}';
+    document.head.appendChild(bannerStyle);
     const message=document.createElement('p'); message.style.cssText='margin:0 0 10px';
-    message.textContent='Help us improve our site. Allow optional Google Analytics and Microsoft Clarity cookies, or decline analytics. Before you choose, we use limited cookieless measurement. Advertising cookies remain off.';
+    message.textContent='Help us improve our site with optional Google Analytics and Microsoft Clarity cookies. Until you choose, we use limited cookieless measurement. Advertising cookies stay off.';
     const actions=document.createElement('div'); actions.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center';
     const style='padding:9px 13px;min-height:44px;border:1px solid #b6a58b;border-radius:7px;background:#22262e;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer';
     const allow=document.createElement('button'); allow.type='button'; allow.style.cssText=style; allow.textContent='Allow analytics'; allow.addEventListener('click',()=>setChoice('accepted'));
@@ -121,11 +123,9 @@
     const status=document.createElement('p'); status.setAttribute('role','status');status.style.cssText='margin:4px 0 0';
     actions.append(allow,decline,learn);panel.append(message,actions,status);
     settings=document.createElement('button');settings.type='button';settings.textContent='Analytics preferences';settings.style.cssText='margin-left:12px;background:none;color:inherit;border:0;text-decoration:underline;cursor:pointer;font:inherit;min-height:44px';
-    settings.addEventListener('click',()=>{panel.hidden=!panel.hidden;renderBanner();if(!panel.hidden){panel.scrollIntoView({block:'nearest'});allow.focus({preventScroll:true});}});
+    settings.addEventListener('click',()=>{panel.hidden=!panel.hidden;renderBanner();if(!panel.hidden){allow.focus({preventScroll:true});}});
     preferences.appendChild(settings);
-    const main=document.querySelector('main');
-    if(main && main.parentElement===document.body) document.body.insertBefore(panel,main);
-    else document.body.prepend(panel);
+    document.body.appendChild(panel);
     panel.hidden=choice!==null;renderBanner();
   }
   document.body.appendChild(preferences);
