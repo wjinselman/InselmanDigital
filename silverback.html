@@ -102,7 +102,7 @@ document.getElementById('year').textContent=new Date().getFullYear();const dialo
   <div class="id-consent-actions"><button type="button" data-consent-reject>Essential only</button><button type="button" data-consent-accept>Allow analytics</button></div>
 </div>
 
-<script src="id-analytics.js?v=20261029"></script><script>
+<script src="id-analytics.js?v=20261215"></script><script>
 (()=>{
  const key='inselman-analytics-consent-v2';
  const track=(name,params={})=>{try{if(localStorage.getItem(key)==='rejected')return;}catch(e){}if(typeof window.gtag==='function')window.gtag('event',name,{business:'silverback',...params});};

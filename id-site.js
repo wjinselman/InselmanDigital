@@ -50,7 +50,7 @@
       const value = pageUrl.searchParams.get(key);
       if (value && /^[a-z0-9_. -]{1,100}$/i.test(value)) clean.searchParams.set(key,value);
     });
-    window.gtag('config',gaId,{page_location:clean.href,page_referrer:document.referrer.split('?')[0].split('#')[0],allow_google_signals:false,allow_ad_personalization_signals:false});
+    window.gtag('config',gaId,{content_group:/^\/(silverback|metal-building-spray-foam)\.html$/.test(location.pathname)?'Silverback':'Inselman Digital',page_location:clean.href,page_referrer:document.referrer.split('?')[0].split('#')[0],allow_google_signals:false,allow_ad_personalization_signals:false});
     window.clarity = window.clarity || function () { (window.clarity.q=window.clarity.q||[]).push(arguments); };
     window.clarity('consentv2',{analytics_Storage:choice==='accepted'?'granted':'denied',ad_Storage:'denied'});
     for (const src of ['https://www.googletagmanager.com/gtag/js?id='+gaId,'https://www.clarity.ms/tag/'+clarityId]) {
