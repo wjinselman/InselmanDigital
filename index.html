@@ -142,12 +142,13 @@ footer{padding:48px 0 24px}.footgrid{display:grid;grid-template-columns:1.2fr .8
 .client-band li:nth-child(3) img{width:52px}
 .client-band span{font-size:15px;text-transform:uppercase;font-weight:900;line-height:1.1}
 .client-band small{display:block;font-size:10px;letter-spacing:2px;margin-top:4px}
-.client-band a:is(:hover,:focus-visible) img{filter:none}
+.client-band a:not([href="#silverback-work"]):is(:hover,:focus-visible) img{filter:none}
 .client-band a[href="#gshm-showcase"]{position:relative}
 .client-band a[href="#gshm-showcase"]::after{content:"";position:absolute;inset:0;margin:auto;width:min(220px,85%);background:#16733f;-webkit-mask:url("assets/museum.svg") center/contain no-repeat;mask:url("assets/museum.svg") center/contain no-repeat;clip-path:inset(0 75% 0 0);pointer-events:none;opacity:0}
 .client-band a[href="#gshm-showcase"]:is(:hover,:focus-visible)::after{opacity:1}
-.client-band a[href="#silverback-work"]:is(:hover,:focus-visible) img{filter:grayscale(1) sepia(1) saturate(5) hue-rotate(170deg) brightness(.97)}
-@media(prefers-reduced-motion:no-preference){.client-band img{transition:filter .22s ease}.client-band a[href="#gshm-showcase"]::after{transition:opacity .22s ease}}
+.client-band a[href="#silverback-work"] small{color:#faf7ef}
+.client-band a[href="#silverback-work"]:is(:hover,:focus-visible) span{color:#9ee4ff}
+@media(prefers-reduced-motion:no-preference){.client-band img{transition:filter .22s ease}.client-band a[href="#silverback-work"] span{transition:color .22s ease}.client-band a[href="#gshm-showcase"]::after{transition:opacity .22s ease}}
 #carpet-work .client-impact .impact-result{margin:0 0 6px;color:#faf7ef;font-size:17px;line-height:1.45}
 #carpet-work .impact-result strong{display:block;font-size:clamp(30px,3vw,40px);letter-spacing:-.04em;line-height:1.15;color:var(--orange2);margin-bottom:4px}
 
