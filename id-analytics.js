@@ -27,7 +27,7 @@
   if (scrubbed) history.replaceState(history.state, '', pageUrl.pathname + pageUrl.search + pageUrl.hash);
   let loaded = false;
   const queuedEvents = [];
-  const allowedEvents = new Set(['generate_lead','quote_submit_error','open_project_form','open_demo_contact','click_contact','click_call','click_text','click_email','click_demo','click_resume','click_package_website_1500','click_package_care_299','click_package_managed_599']);
+  const allowedEvents = new Set(['generate_lead','quote_submit_error','project_form_started','project_submit_attempt','project_validation','open_project_form','open_demo_contact','click_contact','click_call','click_text','click_email','click_demo','click_resume','click_package_website_1500','click_package_care_299','click_package_managed_599']);
   function track(name, details = {}) {
     if (excluded() || !allowedEvents.has(name)) return;
     const safe = { page_path: location.pathname };
